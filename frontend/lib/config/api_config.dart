@@ -2,8 +2,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class ApiConfig {
   static const String _baseUrlKey = 'toeic_api_base_url';
-  // Default host alias for Android Emulator connecting to localhost:8000
-  static const String defaultBaseUrl = 'http://10.0.2.2:8000/api/v1';
+  // Default host alias for Genymotion Android Emulator connecting to localhost:8000
+  // (Android Studio Emulator uses 10.0.2.2:8000; real phone on Wi-Fi uses your LAN IP)
+  static const String defaultBaseUrl = 'http://10.0.3.2:8000/api/v1';
 
   static Future<String> getBaseUrl() async {
     final prefs = await SharedPreferences.getInstance();
