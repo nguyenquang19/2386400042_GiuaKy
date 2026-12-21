@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOEIC Reading — Cổng Giảng Viên (2386400042)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar (matches Figma File #1) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">TR</div>
+        <div class="brand-text">
+          <div class="brand-title">TOEIC Reading</div>
+          <div class="brand-sub">Cổng Giảng Viên</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="exams">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Quản lý đề thi</span>
+        </button>
+        <button class="nav-item" data-view="import">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Import file Word (.docx)</span>
+        </button>
+        <button class="nav-item" data-view="preview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          <span>Xem trước &amp; Chỉnh sửa</span>
+        </button>
+        <button class="nav-item" data-view="stats">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Thống kê &amp; Top 10 sai</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/docs" target="_blank" class="swagger-link">Swagger API Docs ↗</a>
+        <div class="tag-pill">Tag prefix: {{ tag_prefix }}</div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="top-header">
+        <h1 id="page-title">Danh sách &amp; Quản lý đề thi</h1>
+        <div class="profile-chip">
+          <span>GV: Nguyễn Phan Quang · <strong>2386400042</strong></span>
+          <div class="avatar">NQ</div>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <!-- VIEW 1: Dashboard & Exams -->
+        <section id="view-exams" class="view active">
+          <div class="kpi-grid">
+            <div class="stat-card">
+              <div class="stat-label">Tổng số đề thi</div>
+              <div class="stat-value" id="kpi-total-exams">0</div>
+              <div class="stat-sub primary">Hệ thống lưu trữ SQL Server</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Đề đang xuất bản</div>
+              <div class="stat-value" id="kpi-published-exams">0</div>
+              <div class="stat-sub success">Sinh viên có thể thi ngay</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Tổng lượt làm bài</div>
+              <div class="stat-value" id="kpi-total-attempts">0</div>
+              <div class="stat-sub accent">Đã nộp &amp; chấm tự động</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Điểm trung bình</div>
+              <div class="stat-value" id="kpi-avg-score">0.0 / 100</div>
+              <div class="stat-sub warning">Toàn bộ các đề thi</div>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <h2>Danh sách đề thi TOEIC Reading</h2>
+            <button class="btn btn-primary" onclick="switchView('import')">+ Import đề thi từ Word (.docx)</button>
+          </div>
+
+          <div class="card table-card">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tên đề thi</th>
+                  <th>Thời gian</th>
+                  <th>Số câu</th>
+                  <th>Phân bổ Part</th>
+                  <th>Trạng thái</th>
+                  <th>Lượt thi</th>
+                  <th>Điểm TB</th>
+                  <th style="width: 290px;">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="exam-table-body">
+                <tr><td colspan="8" class="empty-cell">Đang tải danh sách đề thi...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VIEW 2: Import Word (.docx) -->
+        <section id="view-import" class="view">
+          <div class="import-grid">
+            <div class="import-left">
+              <div class="dropzone" id="dropzone">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <h3>Kéo thả file Word (.docx) vào đây</h3>
+                <p>Hỗ trợ định dạng chuẩn với tiền tố thẻ <code>[{{ tag_prefix }}_...]</code></p>
+                <input type="file" id="docx-file-input" accept=".docx" hidden />
+                <button class="btn btn-primary" onclick="document.getElementById('docx-file-input').click()">Chọn file .docx từ máy tính</button>
+                <div id="selected-file-name" class="selected-file"></div>
+              </div>
+
+              <div class="upload-actions">
+                <button class="btn btn-success" id="btn-upload-docx" disabled>Kiểm tra &amp; Import vào CSDL</button>
+                <span class="upload-hint">Nếu phát hiện bất kỳ lỗi nào, hệ thống hủy toàn bộ và không lưu vào CSDL.</span>
+              </div>
+
+              <div id="import-result-box" class="alert-box hidden"></div>
+            </div>
+
+            <aside class="card tag-ref-card">
+              <h3>Bộ thẻ chuẩn [{{ tag_prefix }}_...]</h3>
+              <p class="muted">Bắt buộc tuân thủ định dạng trước khi upload:</p>
+              <ul class="tag-list">
+                <li><code>[{{ tag_prefix }}_EXAM_TITLE]</code><span>Tên đề thi</span></li>
+                <li><code>[{{ tag_prefix }}_DURATION]</code><span>Thời gian (75 phút)</span></li>
+                <li><code>[{{ tag_prefix }}_DESCRIPTION]</code><span>Mô tả đề thi</span></li>
+                <li><code>[{{ tag_prefix }}_PART]</code><span>5 / 6 / 7</span></li>
+                <li><code>[{{ tag_prefix }}_PASSAGE_START]</code><span>Bắt đầu bài đọc P6/7</span></li>
+                <li><code>[{{ tag_prefix }}_PASSAGE_TITLE]</code><span>Tiêu đề đoạn văn</span></li>
+                <li><code>[{{ tag_prefix }}_PASSAGE_CONTENT]</code><span>Nội dung đoạn văn</span></li>
+                <li><code>[{{ tag_prefix }}_PASSAGE_END]</code><span>Kết thúc bài đọc</span></li>
+                <li><code>[{{ tag_prefix }}_Q_START]</code><span>Bắt đầu câu hỏi</span></li>
+                <li><code>[{{ tag_prefix }}_Q_NUM]</code><span>Số thứ tự câu (101–200)</span></li>
+                <li><code>[{{ tag_prefix }}_Q_TEXT]</code><span>Nội dung câu hỏi</span></li>
+                <li><code>[{{ tag_prefix }}_OPT_A..D]</code><span>4 phương án trả lời</span></li>
+                <li><code>[{{ tag_prefix }}_ANSWER]</code><span>Đáp án đúng (A/B/C/D)</span></li>
+                <li><code>[{{ tag_prefix }}_HINT]</code><span>Gợi ý / Giải thích</span></li>
+                <li><code>[{{ tag_prefix }}_SHUFFLE_Q]</code><span>Hoán vị câu (YES/NO)</span></li>
+                <li><code>[{{ tag_prefix }}_SHUFFLE_A]</code><span>Hoán vị đáp án (YES/NO)</span></li>
+                <li><code>[{{ tag_prefix }}_Q_END]</code><span>Kết thúc câu hỏi</span></li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <!-- VIEW 3: Preview & Edit Exam -->
+        <section id="view-preview" class="view">
+          <div class="toolbar preview-toolbar">
+            <div class="toolbar-left">
+              <select id="preview-exam-select" class="select-input" onchange="loadExamForPreview(this.value)"></select>
+              <div class="part-tabs">
+                <button class="tab-btn active" data-part="all" onclick="filterPreviewPart('all')">Tất cả</button>
+                <button class="tab-btn" data-part="5" onclick="filterPreviewPart(5)">Part 5</button>
+                <button class="tab-btn" data-part="6" onclick="filterPreviewPart(6)">Part 6</button>
+                <button class="tab-btn" data-part="7" onclick="filterPreviewPart(7)">Part 7</button>
+              </div>
+            </div>
+            <div class="toolbar-right">
+              <button class="btn btn-outline-primary" onclick="saveExamMeta()">Lưu thông tin đề</button>
+              <button class="btn btn-success" id="btn-preview-publish" onclick="togglePublishFromPreview()">Xuất bản ca thi</button>
+            </div>
+          </div>
+
+          <div class="card exam-meta-bar" id="exam-meta-bar">
+            <div class="form-group flex-2">
+              <label>Tên đề thi</label>
+              <input type="text" id="meta-title" class="text-input" />
+            </div>
+            <div class="form-group flex-1">
+              <label>Thời gian (phút)</label>
+              <input type="number" id="meta-duration" class="text-input" min="1" max="240" />
+            </div>
+            <div class="form-group flex-3">
+              <label>Mô tả đề thi</label>
+              <input type="text" id="meta-description" class="text-input" />
+            </div>
+          </div>
+
+          <div class="editor-grid">
+            <div class="editor-main">
+              <div class="card hidden" id="passage-editor-card">
+                <div class="card-head">
+                  <span class="badge badge-warning" id="passage-part-badge">PART 6</span>
+                  <button class="btn btn-sm btn-outline-primary" onclick="saveCurrentPassage()">Lưu đoạn văn</button>
+                </div>
+                <div class="form-group">
+                  <label>Tiêu đề bài đọc</label>
+                  <input type="text" id="edit-passage-title" class="text-input" />
+                </div>
+                <div class="form-group">
+                  <label>Nội dung bài đọc (Part 6 / Part 7)</label>
+                  <textarea id="edit-passage-content" class="text-area" rows="7"></textarea>
+                </div>
+              </div>
+
+              <div class="card" id="question-editor-card">
+                <div class="card-head">
+                  <h3 id="edit-q-heading">Chọn một đề thi để xem trước và chỉnh sửa</h3>
+                  <span class="badge badge-success" id="edit-q-answer-badge">Đáp án đúng: -</span>
+                </div>
+                <div id="question-editor-fields" class="hidden">
+                  <div class="form-group">
+                    <label>Nội dung câu hỏi</label>
+                    <textarea id="edit-q-text" class="text-area" rows="2"></textarea>
+                  </div>
+
+                  <div class="options-grid">
+                    <div class="option-edit" data-opt="A">
+                      <label><input type="radio" name="correct_opt" value="A" /> Phương án A</label>
+                      <input type="text" id="edit-opt-A" class="text-input" />
+                    </div>
+                    <div class="option-edit" data-opt="B">
+                      <label><input type="radio" name="correct_opt" value="B" /> Phương án B</label>
+                      <input type="text" id="edit-opt-B" class="text-input" />
+                    </div>
+                    <div class="option-edit" data-opt="C">
+                      <label><input type="radio" name="correct_opt" value="C" /> Phương án C</label>
+                      <input type="text" id="edit-opt-C" class="text-input" />
+                    </div>
+                    <div class="option-edit" data-opt="D">
+                      <label><input type="radio" name="correct_opt" value="D" /> Phương án D</label>
+                      <input type="text" id="edit-opt-D" class="text-input" />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Gợi ý trả lời [{{ tag_prefix }}_HINT]</label>
+                    <textarea id="edit-q-hint" class="text-area" rows="2"></textarea>
+                  </div>
+
+                  <div class="editor-footer">
+                    <div class="checkbox-group">
+                      <label><input type="checkbox" id="edit-shuffle-q" /> Cho phép hoán vị câu hỏi</label>
+                      <label><input type="checkbox" id="edit-shuffle-a" /> Cho phép hoán vị đáp án</label>
+                    </div>
+                    <div class="nav-btns">
+                      <button class="btn btn-secondary" onclick="movePreviewQuestion(-1)">← Câu trước</button>
+                      <button class="btn btn-primary" onclick="saveCurrentQuestion()">Lưu câu hỏi</button>
+                      <button class="btn btn-secondary" onclick="movePreviewQuestion(1)">Câu tiếp →</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="card q-nav-card">
+              <h4>Xem nhanh danh sách câu</h4>
+              <div class="q-nav-grid" id="preview-q-grid"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- VIEW 4: Analytics & Top 10 Missed -->
+        <section id="view-stats" class="view">
+          <div class="toolbar">
+            <h2>Phân tích kết quả làm bài &amp; Top 10 câu sai nhiều nhất</h2>
+            <select id="stats-exam-select" class="select-input" onchange="loadExamStats(this.value)"></select>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="stat-card">
+              <div class="stat-label">Lượt làm bài</div>
+              <div class="stat-value" id="stat-attempts">0</div>
+              <div class="stat-sub primary">Đã nộp &amp; tự động thu bài</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Điểm trung bình</div>
+              <div class="stat-value" id="stat-avg-score">0.0 / 100</div>
+              <div class="stat-sub success" id="stat-avg-toeic">Ước tính ~5 điểm RC</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Tỷ lệ đúng P5 / P6 / P7</div>
+              <div class="stat-value small" id="stat-part-acc">- / - / -</div>
+              <div class="stat-sub warning">Độ chính xác theo phần</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Câu sai nhiều nhất</div>
+              <div class="stat-value" id="stat-worst-q">—</div>
+              <div class="stat-sub danger" id="stat-worst-rate">Chưa có dữ liệu</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom: 16px;">Top 10 câu hỏi nhiều sinh viên làm sai nhất</h3>
+            <div id="top10-chart" class="top10-list">
+              <p class="muted">Chưa có lượt làm bài nào cho đề thi này.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
