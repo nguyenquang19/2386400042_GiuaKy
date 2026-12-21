@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOEIC Reading — App Sinh viên (2386400042)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/student.css" />
+</head>
+<body>
+  <div class="stage">
+    <!-- Left / Top helper panel outside phone bezel -->
+    <div class="helper-bar">
+      <a href="/" class="back-portal">← Cổng Giảng Viên</a>
+      <div class="helper-title">Mô phỏng Mobile App (390×844)</div>
+      <div class="demo-tools hidden" id="demo-tools">
+        <button class="tool-btn warn" onclick="demoSetTime(299)">⏱ Test cảnh báo (04:59)</button>
+        <button class="tool-btn danger" onclick="demoSetTime(5)">⚠ Test tự thu bài (00:05)</button>
+      </div>
+    </div>
+
+    <!-- Realistic Mobile Phone Frame (matches Figma File #2) -->
+    <div class="phone-frame">
+      <!-- Android / iOS Status bar -->
+      <div class="status-bar">
+        <span class="status-time">9:41</span>
+        <div class="phone-notch"></div>
+        <span class="status-icons">5G &nbsp;100%</span>
+      </div>
+
+      <!-- SCREEN 1: Exam List -->
+      <div id="screen-list" class="phone-screen active">
+        <div class="hero-header">
+          <div class="hero-top">
+            <div>
+              <h1>TOEIC Reading App</h1>
+              <p id="header-student-label">Sinh viên: Nguyễn Phan Quang · 2386400042</p>
+            </div>
+            <button class="icon-btn" onclick="loadPublishedExams()" title="Làm mới danh sách">↻</button>
+          </div>
+        </div>
+
+        <div class="screen-scroll">
+          <div class="stu-card">
+            <div class="stu-card-title">Thông tin thí sinh</div>
+            <div class="stu-fields">
+              <div class="field-sm">
+                <label>MSSV</label>
+                <input type="text" id="student-code" value="2386400042" oninput="updateStudentHeader()" />
+              </div>
+              <div class="field-lg">
+                <label>Họ và tên</label>
+                <input type="text" id="student-name" value="Nguyễn Phan Quang" oninput="updateStudentHeader()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="section-row">
+            <h2 id="exam-list-heading">Đề thi đang mở (0)</h2>
+          </div>
+
+          <div id="published-exam-list" class="exam-list">
+            <div class="empty-card">Đang tải danh sách đề thi...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 2 & 3: Exam Taking (Part 5 & Part 6/7) -->
+      <div id="screen-exam" class="phone-screen">
+        <div class="exam-topbar">
+          <button class="text-btn" onclick="confirmExitExam()">← Thoát</button>
+          <div class="timer-badge" id="timer-badge">⏱ 75:00</div>
+          <button class="submit-top-btn" id="btn-top-submit" onclick="openSubmitModal()">Nộp bài</button>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-labels">
+            <span id="prog-left">Câu 1 / 100 · Part 5</span>
+            <span id="prog-right" class="primary-txt">Đã làm: 0/100</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="warning-banner hidden" id="low-time-banner">
+          ⚠ Sắp hết giờ! Hệ thống sẽ tự động thu bài và khóa đáp án khi về 00:00
+        </div>
+
+        <div class="screen-scroll exam-scroll" id="exam-scroll">
+          <!-- Part 6 & Part 7 Passage Card -->
+          <div class="passage-card hidden" id="passage-card">
+            <div class="badge badge-warning" id="passage-badge">PART 6</div>
+            <div class="passage-content" id="passage-content"></div>
+          </div>
+
+          <!-- Question Stem Card -->
+          <div class="question-card">
+            <div class="badge badge-primary" id="question-badge">PART 5 · Câu 101</div>
+            <div class="question-stem" id="question-stem"></div>
+          </div>
+
+          <!-- 4 Options (tap to select, tap again to deselect) -->
+          <div id="options-container" class="options-list"></div>
+
+          <div class="deselect-tip">💡 Chạm lại vào đáp án đang chọn để hủy lựa chọn.</div>
+        </div>
+
+        <div class="exam-footer">
+          <button class="ft-btn ghost" id="btn-prev" onclick="moveQuestion(-1)">← Trước</button>
+          <button class="ft-btn soft" id="btn-grid" onclick="openQuestionSheet()">Bảng câu (0/100)</button>
+          <button class="ft-btn primary" id="btn-next" onclick="handleNextButton()">Tiếp →</button>
+        </div>
+      </div>
+
+      <!-- SCREEN 5: Result & Review -->
+      <div id="screen-result" class="phone-screen">
+        <div class="result-hero">
+          <div class="result-kicker" id="res-kicker">KẾT QUẢ BÀI THI</div>
+          <div class="result-score" id="res-score">0 / 100</div>
+          <div class="result-toeic" id="res-toeic">Ước tính TOEIC Reading: ~5 / 495</div>
+          <div class="result-stu" id="res-stu"></div>
+        </div>
+
+        <div class="screen-scroll">
+          <div class="metrics-row">
+            <div class="metric-chip ok">
+              <strong id="res-correct">0</strong>
+              <span>Câu đúng</span>
+            </div>
+            <div class="metric-chip bad">
+              <strong id="res-wrong">0</strong>
+              <span>Câu sai</span>
+            </div>
+            <div class="metric-chip skip">
+              <strong id="res-skipped">0</strong>
+              <span>Bỏ qua</span>
+            </div>
+          </div>
+
+          <div class="stu-card">
+            <div class="stu-card-title">Phân tích theo Part</div>
+            <div id="res-part-bars" class="part-bars"></div>
+          </div>
+
+          <div class="section-row">
+            <h2>Chi tiết &amp; Gợi ý đáp án</h2>
+          </div>
+
+          <div class="filter-chips" id="review-filters">
+            <button class="chip active" data-filter="all" onclick="setReviewFilter('all')">Tất cả</button>
+            <button class="chip" data-filter="wrong" onclick="setReviewFilter('wrong')">Sai</button>
+            <button class="chip" data-filter="skipped" onclick="setReviewFilter('skipped')">Bỏ qua</button>
+            <button class="chip" data-filter="correct" onclick="setReviewFilter('correct')">Đúng</button>
+          </div>
+
+          <div id="review-list" class="review-list"></div>
+        </div>
+
+        <div class="result-footer">
+          <button class="btn-primary-full" onclick="backToExamList()">Về danh sách đề thi</button>
+        </div>
+      </div>
+
+      <!-- Bottom Sheet: Question Grid (100 cells) -->
+      <div class="overlay hidden" id="grid-overlay" onclick="closeQuestionSheet(event)">
+        <div class="bottom-sheet" onclick="event.stopPropagation()">
+          <div class="sheet-head">
+            <strong id="sheet-title">Bảng câu hỏi (Đã làm 0/100)</strong>
+            <button class="icon-close" onclick="closeQuestionSheet()">✕</button>
+          </div>
+          <div class="part-jumps">
+            <button class="chip" onclick="jumpToPart(5)">Part 5</button>
+            <button class="chip" onclick="jumpToPart(6)">Part 6</button>
+            <button class="chip" onclick="jumpToPart(7)">Part 7</button>
+          </div>
+          <div class="sheet-grid" id="sheet-grid"></div>
+        </div>
+      </div>
+
+      <!-- Modal: Confirm Submit -->
+      <div class="overlay center hidden" id="submit-overlay" onclick="closeSubmitModal(event)">
+        <div class="confirm-modal" onclick="event.stopPropagation()">
+          <div class="badge badge-warning" id="confirm-badge">⚠ Xác nhận nộp bài</div>
+          <h3 id="confirm-title">Bạn còn 0 câu chưa hoàn thành!</h3>
+          <p id="confirm-body"></p>
+          <div class="modal-btns">
+            <button class="ft-btn ghost flex-1" onclick="closeSubmitModal()">Tiếp tục làm</button>
+            <button class="ft-btn primary flex-1" id="btn-confirm-submit" onclick="submitExam(false)">Nộp bài ngay</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-phone Toast -->
+      <div id="phone-toast" class="phone-toast hidden"></div>
+
+      <!-- Home Indicator Bar -->
+      <div class="home-indicator"><div class="pill"></div></div>
+    </div>
+  </div>
+
+  <script src="/static/js/student.js"></script>
+</body>
+</html>

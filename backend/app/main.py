@@ -58,3 +58,12 @@ def lecturer_portal(request: Request):
         name="index.html",
         context={"tag_prefix": settings.TAG_PREFIX, "project_name": settings.PROJECT_NAME},
     )
+
+
+@app.get("/student", response_class=HTMLResponse, include_in_schema=False)
+def student_mobile_app(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="student.html",
+        context={"tag_prefix": settings.TAG_PREFIX, "project_name": settings.PROJECT_NAME},
+    )
