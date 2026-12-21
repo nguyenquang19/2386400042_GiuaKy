@@ -11,9 +11,9 @@
 ## 🔗 Link Thiết kế Figma (2 link riêng biệt)
 
 1. **Website Giảng viên (Desktop 1440×900 — 4 màn hình):**
-   https://www.figma.com/design/VTuEIyFP8nHgjg2YBnlS6c
+   https://www.figma.com/design/VTuEIyFP8nHgjg2YBnlS6c/2386400042---TOEIC-Lecturer-Web-Portal?node-id=0-1&t=0IRVjjS3FXgPeNnF-1
 2. **Mobile App Sinh viên (Mobile 390×844 — 5 màn hình):**
-   https://www.figma.com/design/v5ZBnmEpJJsK9KVMfK6IgW
+   https://www.figma.com/design/v5ZBnmEpJJsK9KVMfK6IgW/2386400042---TOEIC-Student-Mobile-App?node-id=0-1&t=hm8FTTkFJQHpyaTD-1
 
 ---
 
@@ -131,6 +131,6 @@ Dùng **OBS Studio** hoặc **Windows Game Bar (`Win + G`)** quay toàn màn hì
 8. Upload video lên **Google Drive** → Chuột phải chọn **Chia sẻ (Share)** → **Bất kỳ ai có đường liên kết (Anyone with the link)** → **Người xem (Viewer)** → copy link nộp!
 
 ### Mục 4: Link giao diện Figma (2 link riêng)
-- **Website Giảng viên:** https://www.figma.com/design/VTuEIyFP8nHgjg2YBnlS6c
-- **Mobile App Sinh viên:** https://www.figma.com/design/v5ZBnmEpJJsK9KVMfK6IgW
+- **Website Giảng viên:** https://www.figma.com/design/VTuEIyFP8nHgjg2YBnlS6c/2386400042---TOEIC-Lecturer-Web-Portal?node-id=0-1&t=0IRVjjS3FXgPeNnF-1
+- **Mobile App Sinh viên:** https://www.figma.com/design/v5ZBnmEpJJsK9KVMfK6IgW/2386400042---TOEIC-Student-Mobile-App?node-id=0-1&t=hm8FTTkFJQHpyaTD-1
 > ⚠️ **Quan trọng:** Nhớ mở cả 2 file Figma, nhấn **Share** → chọn **Anyone with the link can view** để giảng viên mở được không bị khóa quyền!

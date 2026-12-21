@@ -9,8 +9,8 @@ from docx.shared import Inches, Pt, RGBColor
 
 OUT = Path(r"e:\Anh\2386400042_GiuaKy\docs\2386400042_BaoCao_GiuaKy.docx")
 
-FIGMA_WEB_URL = "https://www.figma.com/design/VTuEIyFP8nHgjg2YBnlS6c"
-FIGMA_MOBILE_URL = "https://www.figma.com/design/v5ZBnmEpJJsK9KVMfK6IgW"
+FIGMA_WEB_URL = "https://www.figma.com/design/VTuEIyFP8nHgjg2YBnlS6c/2386400042---TOEIC-Lecturer-Web-Portal?node-id=0-1&t=0IRVjjS3FXgPeNnF-1"
+FIGMA_MOBILE_URL = "https://www.figma.com/design/v5ZBnmEpJJsK9KVMfK6IgW/2386400042---TOEIC-Student-Mobile-App?node-id=0-1&t=hm8FTTkFJQHpyaTD-1"
 WEB_SHOT = Path(r"C:\Users\NguyenQuang\.gemini\antigravity\brain\a2c083be-afd8-43f0-8484-a85635ef73ca\scratch\figma_web_fixed.png")
 MOBILE_SHOT = Path(r"C:\Users\NguyenQuang\.gemini\antigravity\brain\a2c083be-afd8-43f0-8484-a85635ef73ca\scratch\figma_mobile.png")
 
